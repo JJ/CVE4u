@@ -1,3 +1,4 @@
+from cve4u.affected_product import AffectedProduct
 from cve4u.cve import CVE, Applicability
 from cve4u.software import Software
 from cve4u.target_knowledge import TargetKnowledge
@@ -8,7 +9,7 @@ def _make_cve(*products: Software) -> CVE:
     return CVE(
         id="CVE-2024-0001",
         description="Test vulnerability",
-        affected=products,
+        affected=tuple(AffectedProduct(software=p) for p in products),
     )
 
 
