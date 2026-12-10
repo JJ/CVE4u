@@ -24,4 +24,4 @@ jobs:
         run: uv sync --locked
 
       - name: Run the test task
-        run: uv run poe test || [ $? -eq 5 ]
+        run: uv run poe test
