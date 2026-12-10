@@ -33,8 +33,7 @@ Runs the tests on every change, so a broken feature is found before it reaches `
 - **When it runs:** on every pull request to `main` and on every push to `main`.
 - **`pytest` job:** installs uv, runs `uv sync --locked` to install Python and the dependencies from `uv.lock`,
   and then runs the `test` task (`uv run poe test`), which calls pytest.
-- It fails if `uv.lock` is out of date or if a test fails.
-  Having no tests yet is not a failure.
+- It fails if `uv.lock` is out of date, if a test fails or if no tests are found.
 
 ### How to run the tests locally
 
