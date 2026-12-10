@@ -27,3 +27,9 @@ def test_version_range_converts_status_text(text: str, status: Status) -> None:
 def test_version_range_rejects_invalid_status() -> None:
     with pytest.raises(ValidationError):
         VersionRange(status="broken")
+
+
+@pytest.mark.parametrize("version_type", ["", "x" * 129])
+def test_version_range_rejects_version_type_out_of_length(version_type: str) -> None:
+    with pytest.raises(ValidationError):
+        VersionRange(status=Status.AFFECTED, version_type=version_type)

@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from cve4u.status import Status
 from cve4u.version import Version
@@ -12,3 +12,4 @@ class VersionRange(BaseModel):
     start_included: bool = True
     end_included: bool = False
     status: Status
+    version_type: str | None = Field(default=None, min_length=1, max_length=128)
