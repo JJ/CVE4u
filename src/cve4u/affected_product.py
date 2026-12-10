@@ -11,3 +11,4 @@ class AffectedProduct(BaseModel):
     software: Software
     versions: tuple[VersionRange, ...] = ()
     default_status: Status = Status.UNKNOWN
+    aliases: tuple[str, ...] = ()
