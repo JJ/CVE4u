@@ -2,7 +2,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from cve4u.priviledges_required import PrivilegesRequired
+from cve4u.privileges_required import PrivilegesRequired
 
 
 class CvssScore(BaseModel):

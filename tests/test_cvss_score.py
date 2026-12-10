@@ -1,7 +1,7 @@
 import pytest
+from cve4u.privileges_required import PrivilegesRequired
 
 from cve4u.cvss_score import CvssScore
-from cve4u.privileges_required import PrivilegesRequired
 
 
 @pytest.mark.parametrize(

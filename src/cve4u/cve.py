@@ -4,7 +4,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from cve4u.affected_product import AffectedProduct
 from cve4u.cvss_score import CvssScore
-from cve4u.priviledges_required import PrivilegesRequired
+from cve4u.privileges_required import PrivilegesRequired
 
 PR_VERSIONS: Final = ("4.0", "3.1", "3.0")
 
