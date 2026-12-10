@@ -100,3 +100,16 @@ def test_applies_to_returns_no_when_matching_unaffected_and_other_affected() -> 
     )
     clue = TargetKnowledge(software=target, version=Version(text="2.4.50"))
     assert applies_to(cve, clue) == Applicability.NO
+
+
+def test_applies_to_returns_no_when_unaffected_with_only_unaffected_ranges() -> None:
+    software = Software(vendor="apache", product="http_server")
+    cve = _make_cve(
+        AffectedProduct(
+            software=software,
+            default_status=Status.UNAFFECTED,
+            versions=(VersionRange(status=Status.UNAFFECTED),),
+        )
+    )
+    clue = TargetKnowledge(software=software, version=Version(text="2.4.50"))
+    assert applies_to(cve, clue) == Applicability.NO
