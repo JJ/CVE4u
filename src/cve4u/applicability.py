@@ -27,7 +27,8 @@ def applies_to(cve: CVE, clue: TargetKnowledge) -> Applicability:
         return Applicability.NO
 
     if all(
-        item.default_status == Status.UNAFFECTED and not item.versions
+        item.default_status == Status.UNAFFECTED
+        and all(r.status == Status.UNAFFECTED for r in item.versions)
         for item in matching
     ):
         return Applicability.NO
