@@ -83,3 +83,20 @@ def test_applies_to_returns_possible_when_unaffected_with_ranges() -> None:
     )
     clue = TargetKnowledge(software=software, version=Version(text="2.4.50"))
     assert applies_to(cve, clue) == Applicability.POSSIBLE
+
+
+def test_applies_to_returns_no_when_cve_has_no_affected_products() -> None:
+    cve = _make_cve()
+    clue = TargetKnowledge(software=None, version=Version(text="2.4.50"))
+    assert applies_to(cve, clue) == Applicability.NO
+
+
+def test_applies_to_returns_no_when_matching_unaffected_and_other_affected() -> None:
+    target = Software(vendor="apache", product="http_server")
+    other = Software(vendor="nginx", product="nginx")
+    cve = _make_cve(
+        AffectedProduct(software=target, default_status=Status.UNAFFECTED),
+        AffectedProduct(software=other, default_status=Status.AFFECTED),
+    )
+    clue = TargetKnowledge(software=target, version=Version(text="2.4.50"))
+    assert applies_to(cve, clue) == Applicability.NO

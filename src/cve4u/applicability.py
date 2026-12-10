@@ -14,6 +14,9 @@ class Applicability(StrEnum):
 
 def applies_to(cve: CVE, clue: TargetKnowledge) -> Applicability:
     """Determine whether a CVE applies to the player's target clue."""
+    if not cve.affected:
+        return Applicability.NO
+
     if clue.software is None:
         return Applicability.POSSIBLE
 
