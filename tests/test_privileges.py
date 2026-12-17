@@ -40,14 +40,14 @@ def test_unknown_pr_value_is_rejected() -> None:
         privileges_from_score(score)
 
 
-def test_cve_takes_privileges_from_the_newest_score() -> None:
-    cvss_3_1_low = CvssScore(
-        version="3.1", score=9.1, vector="CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"
+def test_cve_takes_the_strictest_privileges() -> None:
+    cvss_4_0_low = CvssScore(
+        version="4.0", score=9.4, vector="CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N"
     )
-    cvss_4_0_high = CvssScore(
-        version="4.0", score=9.4, vector="CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N"
+    cvss_3_1_high = CvssScore(
+        version="3.1", score=9.1, vector="CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H"
     )
-    cve = make_cve(CVSS_2_0, cvss_3_1_low, cvss_4_0_high)
+    cve = make_cve(CVSS_2_0, cvss_4_0_low, cvss_3_1_high)
     assert privileges_required(cve) == PrivilegesRequired.HIGH
 
 
